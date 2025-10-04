@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+  <div class="container">
+    <h2>Create an Account</h2>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+
+    <form action="/auth/signup" method="POST" class="form-box">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter email" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter password" required>
+
+      <!-- Choose role if you want admin/user selection.
+           For normal users you can keep a hidden field: -->
+      <label>Role</label>
+      <select name="role">
+        <option value="user" selected>User</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <button type="submit" class="btn">Sign Up</button>
+    </form>
+
+    <p>Already have an account? <a href="/auth/login">Login here</a></p>
+  </div>
+</body>
+</html>

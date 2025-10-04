@@ -1,0 +1,17 @@
+<h2>Create Session</h2>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<form action="/admin/sessions" method="post">
+  <label>Sport:
+    <select name="sport_id" required>
+      <% sports.forEach(s => { %>
+        <option value="<%= s.id %>"><%= s.name %></option>
+      <% }) %>
+    </select>
+  </label><br>
+  <label>Title: <input name="title" required></label><br>
+  <label>Description: <textarea name="description"></textarea></label><br>
+  <label>Start: <input type="datetime-local" name="start_time" required></label><br>
+  <label>End: <input type="datetime-local" name="end_time"></label><br>
+  <label>Capacity (0 = unlimited): <input name="capacity" type="number" min="0"></label><br>
+  <button type="submit">Create</button>
+</form>

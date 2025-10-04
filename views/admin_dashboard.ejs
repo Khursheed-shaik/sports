@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Admin Dashboard</title>
+</head>
+<body>
+  <div class="container">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome <%= user.email %></p>
+
+    <!-- Add Sport -->
+    <h3>Add Sport</h3>
+    <form action="/admin/add-sport" method="POST">
+      <input type="text" name="sport_name" placeholder="Enter Sport Name" required>
+      <button type="submit">Add Sport</button>
+    </form>
+
+    <!-- Create Session -->
+    <h3>Create Session</h3>
+    <form action="/admin/create-session" method="POST">
+      <select name="sport_id" required>
+        <% sports.forEach(sport => { %>
+          <option value="<%= sport.id %>"><%= sport.name %></option>
+        <% }) %>
+      </select>
+
+      <input type="text" name="title" placeholder="Session Title" required>
+
+      <label for="from_time">From:</label>
+      <input type="datetime-local" id="from_time" name="from_time" required>
+
+      <label for="to_time">To:</label>
+      <input type="datetime-local" id="to_time" name="to_time" required>
+
+      <input type="number" name="capacity" placeholder="Capacity" required>
+      <button type="submit">Create Session</button>
+    </form>
+
+    <!-- Created Sessions -->
+    <h3>Created Sessions</h3>
+    <table>
+      <tr>
+        <th>Sport</th>
+        <th>Title</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Capacity</th>
+      </tr>
+      <% sessions.forEach(sess => { %>
+        <tr>
+          <td><%= sess.sport_name %></td>
+          <td><%= sess.title %></td>
+          <td><%= sess.from_time %></td>
+          <td><%= sess.to_time %></td>
+          <td><%= sess.capacity %></td>
+        </tr>
+      <% }) %>
+    </table>
+  </div>
+</body>
+</html>

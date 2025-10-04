@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+  <div class="container">
+    <h2>User Dashboard</h2>
+    <p>Welcome, <%= user.email %></p>
+
+    <!-- All available sessions -->
+    <h3>Available Sessions</h3>
+    <table>
+      <tr>
+        <th>Sport</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Action</th>
+      </tr>
+      <% sessions.forEach(sess => { %>
+        <tr>
+          <td><%= sess.sport_name %></td>
+          <td><%= new Date(sess.from_time).toLocaleString() %></td>
+          <td><%= new Date(sess.to_time).toLocaleString() %></td>
+          <td>
+            <form action="/user/join/<%= sess.id %>" method="POST">
+              <button type="submit">Join</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+
+    <!-- Sessions the user has joined -->
+    <h3>My Joined Sessions</h3>
+    <table>
+      <tr>
+        <th>Sport</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Action</th>
+      </tr>
+      <% joinedSessions.forEach(js => { %>
+        <tr>
+          <td><%= js.sport_name %></td>
+          <td><%= new Date(js.from_time).toLocaleString() %></td>
+          <td><%= new Date(js.to_time).toLocaleString() %></td>
+          <td>
+            <form action="/user/leave/<%= js.id %>" method="POST" style="display:inline;">
+              <button type="submit" class="delete-btn">Leave</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  </div>
+</body>
+</html>
